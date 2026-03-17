@@ -1,0 +1,36 @@
+//generates a js or node js client
+generator client {
+  provider = "prisma-client-js"
+}
+
+//datasource db defines connection
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  name     String
+  email    String @unique
+  password String
+  role     Role   @default(USER)
+
+  datasets Dataset[]
+}
+
+model Dataset {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  isActive    Boolean
+  tags        String[]
+  filePath    String?
+  userId      Int
+  //each dataset belongs to one user
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
