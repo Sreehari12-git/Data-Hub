@@ -1,9 +1,12 @@
-//generates a js or node js client
-generator client {
-  provider = "prisma-client-js"
-}
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-//datasource db defines connection
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
 datasource db {
   provider = "postgresql"
 }
@@ -14,7 +17,7 @@ model User {
   email    String @unique
   password String
   role     Role   @default(USER)
-
+  posts Post[]
   datasets Dataset[]
 }
 
@@ -30,7 +33,18 @@ model Dataset {
   user        User     @relation(fields: [userId], references: [id])
 }
 
+
+model Post { 
+  id        Int     @id @default(autoincrement()) 
+  title     String
+  content   String?
+  published Boolean @default(false) 
+  author    User    @relation(fields: [authorId], references: [id]) 
+  authorId  Int
+} 
 enum Role {
   USER
   ADMIN
 }
+
+
